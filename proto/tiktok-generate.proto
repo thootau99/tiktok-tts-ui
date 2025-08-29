@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+package tiktokGenerate;
+
+service Greeter {
+  rpc download (tiktokGenerateRequest) returns (tiktokGenerateReply);
+}
+
+message tiktokGenerateRequest {
+  string tiktokSessionId = 1;
+  string text = 2;
+  string speaker = 3;
+}
+
+message tiktokGenerateReply {
+  string uuid = 1;
+}

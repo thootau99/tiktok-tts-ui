@@ -1,0 +1,39 @@
+version: "3.8"
+services:
+  backend:
+    build: .
+    image: tiktok-tts-backend:latest
+    command: ["node", "dist/grpc/server.js"]
+    ports:
+      - "50052:50052"
+    networks:
+      - tiktok-net
+    volumes:
+      - ./audio-output:/audio-output
+    restart: always
+
+  proxy:
+    build: .
+    image: tiktok-tts-proxy:latest
+    command: ["node", "dist/grpc/proxyServer.js"]
+    depends_on:
+      - backend
+    ports:
+      - "50053:50053"
+    volumes:
+      - ./audio-output:/audio-output
+    networks:
+      - tiktok-net
+
+  frontend:
+    build:
+      context: ./frontend
+    image: tiktok-tts-frontend:latest
+    ports:
+      - "3000:80"
+    networks:
+      - tiktok-net
+
+networks:
+  tiktok-net:
+    driver: bridge
